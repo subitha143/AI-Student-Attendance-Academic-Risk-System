@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block page_heading %}Student Details{% endblock %}
+
+{% block content %}
+
+<div class="welcome-row">
+    <div>
+        <h1>{{ student.name }}</h1>
+        <p class="muted">
+            Roll Number: {{ student.roll_no }}
+        </p>
+    </div>
+
+    <div>
+        <a href="{{ url_for('risk_dashboard') }}" class="btn subtle">
+            Back to Risk Analysis
+        </a>
+
+        <a href="{{ url_for('student_report', student_id=student.id) }}"
+           class="btn">
+            Download PDF Report
+        </a>
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <span>Attendance</span>
+        <strong>{{ metrics.attendance }}%</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Internal Marks</span>
+        <strong>{{ metrics.internal }}%</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Quiz Marks</span>
+        <strong>{{ metrics.quiz }}%</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Assignment</span>
+        <strong>{{ metrics.assignment }}%</strong>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3>AI Academic Risk Analysis</h3>
+            <p>Student performance summary</p>
+        </div>
+    </div>
+
+    <h2>{{ metrics.risk }} / 100</h2>
+
+    <span class="risk {{ metrics.level|lower }}">
+        {{ metrics.level }} Risk
+    </span>
+
+    <hr>
+
+    <h3>Improvement Suggestions</h3>
+
+    <ul>
+        {% for suggestion in metrics.suggestions %}
+            <li>{{ suggestion }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% endblock %}
