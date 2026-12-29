@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block page_heading %}Attendance management{% endblock %}
+
+{% block content %}
+
+<div class="welcome-row">
+    <div>
+        <h1>Attendance records</h1>
+        <p class="muted">Record a student's presence for a subject and date.</p>
+    </div>
+</div>
+
+<div class="panel form-panel">
+    <h3>Mark attendance</h3>
+
+    <form method="post" class="form-grid">
+        <div>
+            <label>Student</label>
+            <select name="student_id" required>
+                {% for s in students %}
+                <option value="{{ s.id }}">
+                    {{ s.roll_no }} — {{ s.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Subject</label>
+            <input name="subject" required value="Data Science">
+        </div>
+
+        <div>
+            <label>Date</label>
+            <input type="date" name="class_date" value="{{ today }}" required>
+        </div>
+
+        <div>
+            <label>Status</label>
+            <select name="status">
+                <option>Present</option>
+                <option>Absent</option>
+            </select>
+        </div>
+
+        <div class="form-action">
+            <button class="btn primary">Save attendance</button>
+        </div>
+    </form>
+</div>
+
+<div class="panel table-panel">
+    <div class="panel-heading">
+        <h3>Recent attendance</h3>
+    </div>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>DATE</th>
+                    <th>ROLL NO.</th>
+                    <th>STUDENT</th>
+                    <th>SUBJECT</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.class_date }}</td>
+                    <td>{{ r.student.roll_no }}</td>
+                    <td>{{ r.student.name }}</td>
+                    <td>{{ r.subject }}</td>
+                    <td>
+                        <span class="risk {{ 'low' if r.status == 'Present' else 'high' }}">
+                            {{ r.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No attendance recorded yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
