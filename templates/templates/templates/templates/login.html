@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sign in | Campus Insight{% endblock %}
+
+{% block content %}
+
+<div class="login-wrap">
+
+    <div class="login-visual">
+
+        <div class="login-brand">CAMPUS INSIGHT</div>
+
+        <div class="visual-copy">
+            <span class="pill">SMART ACADEMIC MONITORING</span>
+
+            <h1>
+                See the signals.<br>
+                <em>Support every student.</em>
+            </h1>
+
+            <p>
+                One workspace for attendance, academic progress
+                and early support alerts.
+            </p>
+        </div>
+
+        <div class="visual-footer">
+            Student success, made visible.
+        </div>
+
+    </div>
+
+    <div class="login-panel">
+
+        <div class="login-form">
+
+            <div class="mobile-logo">CampusInsight</div>
+
+            <span class="eyebrow">WELCOME BACK</span>
+
+            <h2>Sign in to your workspace</h2>
+
+            <p class="muted">
+                Enter your account details to continue.
+            </p>
+
+            <form method="post">
+
+                <label>Username</label>
+                <input name="username"
+                       required
+                       placeholder="Enter username"
+                       autocomplete="username">
+
+                <label>Password</label>
+                <input name="password"
+                       type="password"
+                       required
+                       placeholder="Enter password"
+                       autocomplete="current-password">
+
+                <button class="btn primary wide" type="submit">
+                    Sign in <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="demo-note">
+                <b>Demo accounts</b><br>
+                Admin: admin / admin123<br>
+                Faculty: faculty / faculty123<br>
+                Student: student1 / student123
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
