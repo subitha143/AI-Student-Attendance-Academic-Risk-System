@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block page_heading %}Academic performance{% endblock %}
+
+{% block content %}
+
+<div class="welcome-row">
+    <div>
+        <h1>Marks & assessment</h1>
+        <p class="muted">Add internal, quiz and assignment indicators.</p>
+    </div>
+</div>
+
+<div class="panel form-panel">
+    <h3>Record performance</h3>
+
+    <form method="post" class="form-grid">
+        <div>
+            <label>Student</label>
+            <select name="student_id" required>
+                {% for s in students %}
+                <option value="{{ s.id }}">
+                    {{ s.roll_no }} — {{ s.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Subject</label>
+            <input name="subject" required value="Data Science">
+        </div>
+
+        <div>
+            <label>Internal score</label>
+            <input type="number" name="internal_score"
+                   min="0" max="100" step="0.5" required>
+        </div>
+
+        <div>
+            <label>Maximum score</label>
+            <input type="number" name="max_score"
+                   min="1" value="100" required>
+        </div>
+
+        <div>
+            <label>Quiz score (%)</label>
+            <input type="number" name="quiz_score"
+                   min="0" max="100" step="0.5" required>
+        </div>
+
+        <div>
+            <label>Assignment completion (%)</label>
+            <input type="number" name="assignment_percent"
+                   min="0" max="100" step="0.5" required>
+        </div>
+
+        <div class="form-action">
+            <button class="btn primary">Save performance</button>
+        </div>
+    </form>
+</div>
+
+<div class="panel table-panel">
+    <div class="panel-heading">
+        <h3>Recent assessment records</h3>
+    </div>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>STUDENT</th>
+                    <th>SUBJECT</th>
+                    <th>INTERNAL</th>
+                    <th>QUIZ</th>
+                    <th>ASSIGNMENT</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.student.name }}</td>
+                    <td>{{ r.subject }}</td>
+                    <td>{{ r.internal_score }}/{{ r.max_score }}</td>
+                    <td>{{ r.quiz_score }}%</td>
+                    <td>{{ r.assignment_percent }}%</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No performance records yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
