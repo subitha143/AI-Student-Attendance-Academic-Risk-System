@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block page_heading %}Academic risk analysis{% endblock %}
+
+{% block content %}
+
+<div class="welcome-row">
+    <div>
+        <h1>Early support review</h1>
+        <p class="muted">
+            Students are ordered by calculated risk score, highest first.
+        </p>
+    </div>
+    <span class="date-chip">Review with faculty</span>
+</div>
+
+<div class="panel table-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3>Risk assessment</h3>
+            <p>Weighted baseline using attendance and academic indicators.</p>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>STUDENT</th>
+                    <th>ATTENDANCE</th>
+                    <th>INTERNAL</th>
+                    <th>QUIZ</th>
+                    <th>ASSIGNMENTS</th>
+                    <th>RISK SCORE</th>
+                    <th>LEVEL</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>
+                        <div class="person">
+                            <span class="person-avatar">
+                                {{ row.student.name[0] }}
+                            </span>
+
+                            <a href="{{ url_for('student_details', student_id=row.student.id) }}">
+                                <b>{{ row.student.name }}</b>
+                            </a>
+                        </div>
+
+                        <small class="muted">
+                            {{ row.student.roll_no }}
+                        </small>
+                    </td>
+
+                    <td>{{ row.metrics.attendance }}%</td>
+                    <td>{{ row.metrics.internal }}%</td>
+                    <td>{{ row.metrics.quiz }}%</td>
+                    <td>{{ row.metrics.assignment }}%</td>
+                    <td><b>{{ row.metrics.risk }}</b></td>
+
+                    <td>
+                        <span class="risk {{ row.metrics.level|lower }}">
+                            {{ row.metrics.level }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="7" class="empty">
+                        No student data available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="note-box">
+    <b>Responsible use:</b>
+    Risk levels are screening indicators only.
+    Faculty should verify the underlying records and speak with students
+    before making academic decisions.
+    Missing records currently contribute zero to the corresponding metric.
+</div>
+
+{% endblock %}
