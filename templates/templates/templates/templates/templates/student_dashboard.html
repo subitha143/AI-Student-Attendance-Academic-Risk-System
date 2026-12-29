@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block page_heading %}My academic overview{% endblock %}
+
+{% block content %}
+
+<div class="welcome-row">
+    <div>
+        <h1>Hello, {{ student.name.split(' ')[0] }} 👋</h1>
+        <p class="muted">
+            {{ student.roll_no }} · {{ student.department }} · {{ student.year }}
+        </p>
+    </div>
+    <span class="date-chip">Student portal</span>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Attendance</span>
+            <span class="stat-icon blue">◷</span>
+        </div>
+        <strong>{{ metrics.attendance }}%</strong>
+        <small>
+            {{ metrics.present }} of {{ metrics.total_classes }} recorded classes
+        </small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Internal average</span>
+            <span class="stat-icon violet">▤</span>
+        </div>
+        <strong>{{ metrics.internal }}%</strong>
+        <small>Recorded assessments</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Quiz average</span>
+            <span class="stat-icon amber">✎</span>
+        </div>
+        <strong>{{ metrics.quiz }}%</strong>
+        <small>Recorded quizzes</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Risk score</span>
+            <span class="stat-icon red">◎</span>
+        </div>
+        <strong>{{ metrics.risk }}</strong>
+        <small>Lower score indicates lower concern</small>
+    </div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>My risk status</h3>
+                <p>Based on currently recorded information</p>
+            </div>
+
+            <span class="risk {{ metrics.level|lower }}">
+                {{ metrics.level }} risk
+            </span>
+        </div>
+
+        <div class="student-risk">
+            <div class="risk-number">
+                {{ metrics.risk }}<small>/100</small>
+            </div>
+
+            <div class="risk-meter">
+                <div style="width:{{ metrics.risk }}%"></div>
+            </div>
+
+            <p class="muted">
+                This is an early-support indicator, not a final academic judgement.
+            </p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Recommended next steps</h3>
+                <p>Actions based on your current indicators</p>
+            </div>
+        </div>
+
+        {% for item in metrics.suggestions %}
+        <div class="recommendation">
+            <span>✓</span>{{ item }}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}
