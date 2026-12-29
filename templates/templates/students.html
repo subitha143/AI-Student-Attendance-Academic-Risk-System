@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block page_heading %}Students{% endblock %}
+
+{% block content %}
+
+<div class="welcome-row">
+    <div>
+        <h1>Student directory</h1>
+        <p class="muted">Register and manage student records.</p>
+    </div>
+</div>
+
+<div class="panel form-panel">
+    <h3>Add a student</h3>
+
+    <form method="post" class="form-grid">
+        <div>
+            <label>Roll number</label>
+            <input name="roll_no" required placeholder="e.g. AI006">
+        </div>
+
+        <div>
+            <label>Student name</label>
+            <input name="name" required placeholder="Full name">
+        </div>
+
+        <div>
+            <label>Department</label>
+            <input name="department" value="AI & DS">
+        </div>
+
+        <div>
+            <label>Year</label>
+            <input name="year" value="III Year">
+        </div>
+
+        <div class="form-action">
+            <button class="btn primary">Add student</button>
+        </div>
+    </form>
+</div>
+
+<div class="panel table-panel">
+
+    <div class="panel-heading">
+        <h3>Registered students</h3>
+        <span class="mini-tag">{{ students|length }} RECORDS</span>
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('delete_demo_students') }}"
+          onsubmit="return confirm('Delete only the five matching demo student records?');"
+          style="margin-bottom: 15px;">
+
+        <button type="submit" class="btn"
+                style="background:#dc3545;color:white;">
+            Delete Demo Students
+        </button>
+    </form>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>ROLL NO.</th>
+                    <th>NAME</th>
+                    <th>DEPARTMENT</th>
+                    <th>YEAR</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.roll_no }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.department }}</td>
+                    <td>{{ s.year }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="empty">
+                        No students registered.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
